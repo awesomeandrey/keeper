@@ -4,7 +4,7 @@
 
 Desktop application supporting encryption for user-defined credentials 🔐
 
-[![Build App Executable 🔫](https://github.com/awesomeandrey/keeper/actions/workflows/build-app-executable.yml/badge.svg?branch=master)](https://github.com/awesomeandrey/keeper/actions/workflows/build-app-executable.yml)
+[![Build App Executable 🔫](https://github.com/awesomeandrey/keeper/actions/workflows/build-app-executables.yml/badge.svg?branch=master&event=workflow_dispatch)](https://github.com/awesomeandrey/keeper/actions/workflows/build-app-executables.yml)
 
 | Welcome Window                                | Credential Form                                |
 |-----------------------------------------------|------------------------------------------------|
