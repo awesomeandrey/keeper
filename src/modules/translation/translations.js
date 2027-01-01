@@ -27,6 +27,7 @@ export default {
     Grl_Form_AddField: {[EN]: "Add Field", [UK]: "Додати"},
     Grl_Form_DeleteField: {[EN]: "Delete", [UK]: "Видалити"},
     Grl_Field_LastModifiedDate: {[EN]: "Last Modified Date", [UK]: "Остання дата оновлення"},
+    Grl_Field_Color: {[EN]: "Color", [UK]: "Колір"},
     Grl_Field_LastLogin: {[EN]: "Last Login Date", [UK]: "Остання дата входу"},
 
     // App links;
@@ -36,13 +37,14 @@ export default {
 
     // Buttons;
     Btn_AddAccount: {[EN]: "Add Account", [UK]: "Додати Акаунт"},
-    Btn_CreateNew: {[EN]: "Create New", [UK]: "Створити"},
+    Btn_CreateNew: {[EN]: "New", [UK]: "Створити"},
     Btn_Save: {[EN]: "Save", [UK]: "Зберегти"},
     Btn_Confirm: {[EN]: "Confirm", [UK]: "Підтвердити"},
     Btn_Edit: {[EN]: "Edit", [UK]: "Редагувати"},
     Btn_Cancel: {[EN]: "Cancel", [UK]: "Відміна"},
     Btn_Delete: {[EN]: "Delete", [UK]: "Видалити"},
     Btn_Move: {[EN]: "Move", [UK]: "Перемістити"},
+    Btn_SetColor: {[EN]: "Color", [UK]: "Колір"},
     Btn_Back: {[EN]: "Back", [UK]: "Назад"},
     Btn_DeleteAccount: {[EN]: "Delete Account", [UK]: "Видалити Акаунт"},
     Btn_ValidateKey: {[EN]: "Validate Key", [UK]: "Перевірити"},
@@ -174,6 +176,7 @@ export default {
     },
     Form_Credential_Msg_Deleted: {[EN]: "Credential was deleted.", [UK]: "Запис видалено."},
     Form_Credential_Move: {[EN]: "Move credential", [UK]: "Перемістити запис"},
+    Form_Credential_SetColor: {[EN]: "Set Credential Color", [UK]: "Колір запису"},
 
     // Credential fields;
     Field_Credential_Title: {[EN]: "Title", [UK]: "Назва"},
@@ -187,6 +190,7 @@ export default {
     Form_Folder_CreateError: {[EN]: "Couldn't create folder.", [UK]: "Не можливо створити папку."},
     Form_Folder_Edit: {[EN]: "Edit Folder", [UK]: "Редагувати папку"},
     Form_Folder_EditError: {[EN]: "Couldn't edit folder.", [UK]: "Не можливо редагувати папку."},
+    Form_Folder_SetColor: {[EN]: "Set Folder Color", [UK]: "Колір папки"},
     Form_Folder_DeleteConfirmation: {
         [EN]: "Are you sure you want to delete folder?",
         [UK]: "Ви впевнені, що бажаєте видалити папку?"

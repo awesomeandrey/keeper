@@ -32,6 +32,7 @@ const Folder = props => {
                     label={folderProxy.name}
                     labelClassName="slds-text-title_caps"
                     iconName={isOpened ? "opened_folder" : "open_folder"}
+                    iconStyle={folderProxy.color ? {fill: folderProxy.color} : undefined}
                     onClick={handleClick}
                 >
                     <Dropdown
@@ -52,12 +53,20 @@ const Folder = props => {
                                     eventName: ApplicationEvents.DELETE_FOLDER,
                                     detail: folderProxy.toRecord()
                                 });
+                            } else if (value === "color") {
+                                CustomEvents.fire({
+                                    eventName: ApplicationEvents.SET_FOLDER_COLOR,
+                                    detail: folderProxy.toRecord()
+                                });
                             }
                         }}
                         options={[
                             {
                                 label: Label.Btn_Edit, value: "edit",
                                 leftIcon: {name: "edit", category: "utility"}
+                            }, {
+                                label: Label.Btn_SetColor, value: "color",
+                                leftIcon: {name: "color_swatch", category: "utility"}
                             }, {
                                 label: Label.Btn_Delete, value: "delete",
                                 leftIcon: {name: "delete", category: "utility"}

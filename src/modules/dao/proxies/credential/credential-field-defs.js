@@ -35,5 +35,10 @@ export default () => ({
         name: CredentialFieldNames.LAST_MODIFIED_DATE,
         type: FieldTypes.DATETIME,
         readonly: true
+    },
+    [CredentialFieldNames.COLOR]: {
+        label: Label.Grl_Field_Color,
+        name: CredentialFieldNames.COLOR,
+        type: FieldTypes.COLOR
     }
 });

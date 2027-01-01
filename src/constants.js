@@ -47,6 +47,7 @@ module.exports = {
         CREATE_FOLDER: "createFolder",
         EDIT_FOLDER: "editFolder",
         DELETE_FOLDER: "deleteFolder",
+        SET_FOLDER_COLOR: "setFolderColor",
         /**
          * Credential items events;
          */
@@ -94,7 +95,8 @@ module.exports = {
         DATETIME: "datetime",
         FILE: "file",
         FOLDER: "folder",
-        CUSTOM: "custom"
+        CUSTOM: "custom",
+        COLOR: "color"
     },
     Patterns: {
         EncryptionKey: "^\\S{5,}$"

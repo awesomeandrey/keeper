@@ -20,6 +20,7 @@ const Credential = props => {
             id={credentialProxy.recordId}
             label={credentialProxy.name}
             iconName="drag_and_drop"
+            accentColor={credentialProxy.color}
             onClick={handleClick}
         />
     );

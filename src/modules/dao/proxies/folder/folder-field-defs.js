@@ -15,4 +15,9 @@ export default () => ({
         type: FieldTypes.TEXT,
         required: true
     },
+    [FolderFieldNames.COLOR]: {
+        label: Label.Grl_Field_Color,
+        name: FolderFieldNames.COLOR,
+        type: FieldTypes.COLOR
+    },
 });
