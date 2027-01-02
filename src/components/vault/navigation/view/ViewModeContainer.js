@@ -6,6 +6,7 @@ import InputIcon from "@salesforce/design-system-react/module/components/icon/in
 import ButtonGroup from "@salesforce/design-system-react/module/components/button-group";
 import ButtonStateful from "@salesforce/design-system-react/module/components/button-stateful";
 import DndContainer from "../../../commons/dnd/DndContainer";
+import ColorSwatchPicker from "../../../commons/color/ColorSwatchPicker";
 
 import CredentialProxy from "../../../../modules/dao/proxies/credential/CredentialProxy";
 import {Label} from "../../../../modules/translation/LabelService";
@@ -17,24 +18,29 @@ const ViewModeContainer = props => {
 
     const [mode, setMode] = useState(ViewModes.FOLDER);
     const [searchKeyword, setSearchKeyword] = useState("");
+    const [selectedColor, setSelectedColor] = useState("");
     const [filteredCredentials, setFilteredCredentials] = useState(allCredentials);
 
     useEffect(() => {
-        if (!!searchKeyword && allCredentials.length) {
+        if ((!!searchKeyword || !!selectedColor) && allCredentials.length) {
             setMode(ViewModes.LIST);
             setFilteredCredentials(
                 allCredentials.filter(_ => {
-                    const credName = new CredentialProxy(_).name.toLowerCase();
-                    return credName.includes(searchKeyword.toLowerCase());
+                    const credentialProxy = new CredentialProxy(_);
+                    const matchesKeyword = !searchKeyword
+                        || credentialProxy.name.toLowerCase().includes(searchKeyword.toLowerCase());
+                    const matchesColor = !selectedColor || credentialProxy.color === selectedColor;
+                    return matchesKeyword && matchesColor;
                 })
             );
         } else {
             setFilteredCredentials(allCredentials);
         }
-    }, [searchKeyword, allCredentials]);
+    }, [searchKeyword, selectedColor, allCredentials]);
 
     useEffect(() => {
         setSearchKeyword("");
+        setSelectedColor("");
         setFilteredCredentials(allCredentials);
     }, [mode, allCredentials]);
 
@@ -77,6 +83,13 @@ const ViewModeContainer = props => {
                     </ButtonGroup>
                 </div>
             </div>
+            {mode === ViewModes.LIST && (
+                <div className="slds-grid slds-m-bottom--x-small">
+                    <div className="slds-col">
+                        <ColorSwatchPicker value={selectedColor} onSelect={setSelectedColor}/>
+                    </div>
+                </div>
+            )}
             <DndContainer>
                 {mode === ViewModes.LIST && <ListView credentials={filteredCredentials}/>}
                 {mode === ViewModes.FOLDER && <FolderView {...props}/>}

@@ -28,6 +28,14 @@ class FolderProxy extends RecordProxy {
         this.record[FieldNames.PARENT_ID] = value;
     }
 
+    get color() {
+        return this.record[FieldNames.COLOR];
+    }
+
+    set color(value) {
+        this.record[FieldNames.COLOR] = value;
+    }
+
     get fieldsForView() {
         return [
             this.fields[FieldNames.PARENT_ID],
@@ -71,6 +79,11 @@ class FolderProxy extends RecordProxy {
                 }
                 return fieldDef;
             });
+    }
+
+    castToChangeColorFields() {
+        let colorFieldDef = this.fields[FieldNames.COLOR];
+        return super.toFields([colorFieldDef], this.record);
     }
 }
 

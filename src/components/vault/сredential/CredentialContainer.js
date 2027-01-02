@@ -75,6 +75,7 @@ const CredentialContainer = props => {
                 user={user}
                 credential={credential}
                 onEdit={() => setMode(FormMode.EDIT)}
+                onUpdate={setCredential}
                 onDelete={() => {
                     setCredential(null);
                     setMode(FormMode.VIEW);

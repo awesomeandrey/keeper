@@ -40,4 +40,21 @@ describe("'CredentialProxy'", () => {
         expect(resultObject[CredentialFieldNames.NAME]).toBe(SAMPLE_CREDENTIAL[CredentialFieldNames.NAME]);
         expect(resultObject[TEST_CUSTOM_FIELD_NAME].value).toBe(SAMPLE_CREDENTIAL[TEST_CUSTOM_FIELD_NAME].value);
     });
+    test("'color' field is read/write but excluded from standard field sets", () => {
+        const credentialWithoutColor = new CredentialProxy(SAMPLE_CREDENTIAL);
+        expect(credentialWithoutColor.color).toBeUndefined();
+        expect(credentialWithoutColor.fieldsForView.some(_ => _.name === CredentialFieldNames.COLOR)).toBeFalsy();
+        expect(credentialWithoutColor.fieldsForCreate.some(_ => _.name === CredentialFieldNames.COLOR)).toBeFalsy();
+        expect(credentialWithoutColor.fieldsForEdit.some(_ => _.name === CredentialFieldNames.COLOR)).toBeFalsy();
+
+        const credentialWithColor = new CredentialProxy({...SAMPLE_CREDENTIAL, [CredentialFieldNames.COLOR]: "#1b96ff"});
+        expect(credentialWithColor.color).toBe("#1b96ff");
+    });
+    test("castToChangeColorFields() does not leak custom fields", () => {
+        const credentialProxy = new CredentialProxy(SAMPLE_CREDENTIAL);
+        const colorFields = credentialProxy.castToChangeColorFields();
+        expect(colorFields.length).toBe(1);
+        expect(colorFields[0].name).toBe(CredentialFieldNames.COLOR);
+        expect(colorFields.some(_ => _.type === FieldTypes.CUSTOM)).toBeFalsy();
+    });
 });

@@ -7,6 +7,7 @@ import CheckboxInputField from "./components/CheckboxInputField";
 import FileInputField from "./components/FileInputField";
 import PicklistInputField from "./components/PicklistInputField";
 import FolderInputField from "./components/FolderInputField";
+import ColorInputField from "./components/ColorInputField";
 
 import {FieldTypes} from "../../../../../constants";
 
@@ -29,6 +30,8 @@ const InputField = props => {
         return <PicklistInputField {...props}/>;
     } else if (type === FieldTypes.CUSTOM) {
         return <CustomInputField {...props}/>;
+    } else if (type === FieldTypes.COLOR) {
+        return <ColorInputField {...props}/>;
     }
     return <p>Unsupported field type.</p>
 };

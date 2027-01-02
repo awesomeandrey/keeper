@@ -47,6 +47,14 @@ class CredentialProxy extends RecordProxy {
         this.record[FieldNames.FOLDER_ID] = value;
     }
 
+    get color() {
+        return this.record[FieldNames.COLOR];
+    }
+
+    set color(value) {
+        this.record[FieldNames.COLOR] = value;
+    }
+
     toFields(fieldDefinitions, sourceObj) {
         const standardInputFields = super.toFields(fieldDefinitions, sourceObj);
         // Define custom fields;
@@ -106,6 +114,11 @@ class CredentialProxy extends RecordProxy {
         let folderFieldDef = this.fields[FieldNames.FOLDER_ID];
         folderFieldDef = FolderProxy.populateWithFolderOptions(folderFieldDef, folders);
         return super.toFields([folderFieldDef, nameFieldDef], this.record);
+    }
+
+    castToChangeColorFields() {
+        let colorFieldDef = this.fields[FieldNames.COLOR];
+        return super.toFields([colorFieldDef], this.record);
     }
 }
 

@@ -1,12 +1,14 @@
 import React, {useState, useEffect} from "react";
 import Icon from "@salesforce/design-system-react/module/components/icon";
 
+import ColorDot from "../../../commons/color/ColorDot";
+
 import CustomEvents from "../../../../modules/util/CustomEvents";
 
 import {ApplicationEvents} from "../../../../constants";
 
 const NavigationItem = props => {
-    const {id, label, labelClassName, iconName, onClick} = props;
+    const {id, label, labelClassName, iconName, iconStyle, accentColor, onClick} = props;
 
     const [active, setActive] = useState(false);
 
@@ -36,8 +38,12 @@ const NavigationItem = props => {
                 category="utility"
                 name={iconName}
                 size="small"
+                style={iconStyle}
             />
-            <span className={"slds-m-left--x-small " + labelClassName}>{label}</span>
+            <span className={"slds-m-left--x-small " + labelClassName}>
+                {label}
+                <ColorDot color={accentColor}/>
+            </span>
             <div className="slds-float--right">
                 {props.children}
             </div>
